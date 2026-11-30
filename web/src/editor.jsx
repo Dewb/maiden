@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
-import { initVimMode } from 'monaco-vim';
-import { EmacsExtension } from 'monaco-emacs';
+//import { initVimMode } from 'monaco-vim';
+//import { EmacsExtension } from 'monaco-emacs';
 
 import api from './api';
 import { commandService, editorService, keyService, keyboardModeFromHandler } from './services';

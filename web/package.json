@@ -23,7 +23,7 @@
     "history": "^4.7.2",
     "immutable": "^3.8.2",
     "macaddress": "^0.2.9",
-    "monaco-editor": "0.52.2",
+    "monaco-editor": "0.58.0",
     "monaco-emacs": "^0.3.0",
     "monaco-vim": "^0.4.4",
     "react": "19.3.1",

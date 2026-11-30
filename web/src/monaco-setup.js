@@ -1,14 +1,7 @@
-import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
-import 'monaco-editor/esm/vs/editor/editor.all';
-import 'monaco-editor/esm/vs/basic-languages/lua/lua.contribution';
-import 'monaco-editor/esm/vs/basic-languages/markdown/markdown.contribution';
-import 'monaco-editor/esm/vs/basic-languages/yaml/yaml.contribution';
-import 'monaco-editor/esm/vs/basic-languages/shell/shell.contribution';
-import 'monaco-editor/esm/vs/language/json/monaco.contribution';
-import 'monaco-editor/min/vs/editor/editor.main.css';
+import * as monaco from 'monaco-editor';
 
-import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
-import JsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
+import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
+import JsonWorker from 'monaco-editor/language/json/json.worker?worker';
 
 import { defineMaidenThemes } from './theme/maiden-themes';
 import { registerNornsSnippetProvider } from './snippets';
@@ -98,6 +91,15 @@ function installShadowMenuChrome() {
   }
 }
 
+async function registerLanguageServers() {
+
+const transport = await monaco.lsp.WebSocketTransport.connectTo({
+  address: 'http://localhost:8888/',
+});
+const client = new monaco.lsp.MonacoLspClient(transport);
+console.log(client);
+}
+
 export function ensureMonaco() {
   if (initialized) {
     return monaco;
@@ -105,6 +107,7 @@ export function ensureMonaco() {
   defineMaidenThemes(monaco);
   registerNornsSnippetProvider(monaco);
   installShadowMenuChrome();
+  registerLanguageServers();
   initialized = true;
   return monaco;
 }
